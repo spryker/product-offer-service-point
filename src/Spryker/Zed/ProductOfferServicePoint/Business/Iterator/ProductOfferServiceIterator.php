@@ -50,7 +50,7 @@ class ProductOfferServiceIterator implements ProductOfferServiceIteratorInterfac
     /**
      * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
      *
-     * @return iterable<list<\Generated\Shared\Transfer\ProductOfferServicesTransfer>>
+     * @return iterable<array<\Generated\Shared\Transfer\ProductOfferServicesTransfer>>
      */
     public function iterateProductOfferServices(
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
