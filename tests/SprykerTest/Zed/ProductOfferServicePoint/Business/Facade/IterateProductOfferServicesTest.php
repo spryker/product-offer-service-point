@@ -61,9 +61,6 @@ class IterateProductOfferServicesTest extends Unit
      */
     protected ProductOfferServicePointBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -71,9 +68,6 @@ class IterateProductOfferServicesTest extends Unit
         $this->tester->ensureProductOfferServiceTableAndRelationsAreEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenConditionsAreNotProvided(): void
     {
         // Assert
@@ -83,9 +77,6 @@ class IterateProductOfferServicesTest extends Unit
         $this->getProductOfferServicesTransfers(new IterableProductOfferServicesCriteriaTransfer());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnEmptyProductOfferServicesCollection(): void
     {
         // Arrange
@@ -102,9 +93,6 @@ class IterateProductOfferServicesTest extends Unit
         $this->assertCount(0, $productOfferServicesTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductCollectionByChunks(): void
     {
         // Arrange
@@ -141,9 +129,6 @@ class IterateProductOfferServicesTest extends Unit
         $this->assertCount(2, iterator_to_array($iterator));
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServicesCollectionByProductOfferIds(): void
     {
         // Arrange
@@ -179,9 +164,6 @@ class IterateProductOfferServicesTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServicesCollectionWithServicePointRelations(): void
     {
         // Arrange
@@ -217,9 +199,6 @@ class IterateProductOfferServicesTest extends Unit
         $this->assertSame($serviceTransfer->getServicePoint()->getIdServicePoint(), $resultServiceTransfer->getServicePoint()->getIdServicePoint());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServicesCollectionByIsServiceActive(): void
     {
         // Arrange
@@ -261,9 +240,6 @@ class IterateProductOfferServicesTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServicesCollectionByIsServicePointActive(): void
     {
         // Arrange
@@ -309,9 +285,6 @@ class IterateProductOfferServicesTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServicesCollectionByIsProductOfferActive(): void
     {
         // Arrange
@@ -356,9 +329,6 @@ class IterateProductOfferServicesTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServicesCollectionByProductOfferApprovalStatuses(): void
     {
         // Arrange
@@ -404,9 +374,6 @@ class IterateProductOfferServicesTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServicesCollectionByIsActiveConcreteProduct(): void
     {
         // Arrange

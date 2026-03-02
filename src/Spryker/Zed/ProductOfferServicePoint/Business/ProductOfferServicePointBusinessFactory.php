@@ -57,9 +57,6 @@ use Spryker\Zed\ProductOfferServicePoint\ProductOfferServicePointDependencyProvi
  */
 class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Expander\ProductOfferExpanderInterface
-     */
     public function createProductOfferExpander(): ProductOfferExpanderInterface
     {
         return new ProductOfferExpander(
@@ -72,9 +69,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Expander\ProductOfferServiceExpanderInterface
-     */
     public function createProductOfferServiceExpander(): ProductOfferServiceExpanderInterface
     {
         return new ProductOfferServiceExpander(
@@ -85,9 +79,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Saver\ProductOfferServiceSaverInterface
-     */
     public function createProductOfferServiceSaver(): ProductOfferServiceSaverInterface
     {
         return new ProductOfferServiceSaver(
@@ -100,9 +91,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Validator\ProductOfferValidatorInterface
-     */
     public function createProductOfferValidator(): ProductOfferValidatorInterface
     {
         return new ProductOfferValidator(
@@ -124,9 +112,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Filter\ProductOfferFilterInterface
-     */
     public function createProductOfferFilter(): ProductOfferFilterInterface
     {
         return new ProductOfferFilter(
@@ -134,25 +119,16 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ErrorExtractorInterface
-     */
     public function createErrorExtractor(): ErrorExtractorInterface
     {
         return new ErrorExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Util\ErrorAdderInterface
-     */
     public function createErrorAdder(): ErrorAdderInterface
     {
         return new ErrorAdder();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Rule\ProductOffer\ProductOfferValidatorRuleInterface
-     */
     public function createHasSingleServicePointProductOfferValidatorRule(): ProductOfferValidatorRuleInterface
     {
         return new HasSingleServicePointProductOfferValidatorRule(
@@ -161,9 +137,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ServiceReaderInterface
-     */
     public function createServiceReader(): ServiceReaderInterface
     {
         return new ServiceReader(
@@ -172,9 +145,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ProductOfferServiceReaderInterface
-     */
     public function createProductOfferServiceReader(): ProductOfferServiceReaderInterface
     {
         return new ProductOfferServiceReader(
@@ -183,9 +153,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Rule\ProductOffer\ProductOfferValidatorRuleInterface
-     */
     public function createServiceUniquenessProductOfferValidatorRule(): ProductOfferValidatorRuleInterface
     {
         return new ServiceUniquenessProductOfferValidatorRule(
@@ -194,9 +161,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Rule\ProductOffer\ProductOfferValidatorRuleInterface
-     */
     public function createReferenceExistsProductOfferValidatorRule(): ProductOfferValidatorRuleInterface
     {
         return new ReferenceExistsProductOfferValidatorRule(
@@ -205,9 +169,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ProductOfferReaderInterface
-     */
     public function createProductOfferReader(): ProductOfferReaderInterface
     {
         return new ProductOfferReader(
@@ -216,17 +177,11 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Mapper\ProductOfferServiceMapperInterface
-     */
     public function createProductOfferServiceMapper(): ProductOfferServiceMapperInterface
     {
         return new ProductOfferServiceMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Iterator\ProductOfferServiceIteratorInterface
-     */
     public function createProductOfferServiceIterator(): ProductOfferServiceIteratorInterface
     {
         return new ProductOfferServiceIterator(
@@ -236,9 +191,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Rule\ProductOffer\ProductOfferValidatorRuleInterface
-     */
     public function createServiceExistsProductOfferValidatorRule(): ProductOfferValidatorRuleInterface
     {
         return new ServiceExistsProductOfferValidatorRule(
@@ -249,9 +201,6 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Rule\ProductOffer\UniquenessProductOfferValidatorRule
-     */
     public function createUniquenessProductOfferValidatorRule(): UniquenessProductOfferValidatorRule
     {
         return new UniquenessProductOfferValidatorRule(
@@ -259,49 +208,31 @@ class ProductOfferServicePointBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ProductOfferExtractorInterface
-     */
     public function createProductOfferExtractor(): ProductOfferExtractorInterface
     {
         return new ProductOfferExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ServiceExtractorInterface
-     */
     public function createServiceExtractor(): ServiceExtractorInterface
     {
         return new ServiceExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ProductOfferServiceExtractorInterface
-     */
     public function createProductOfferServiceExtractor(): ProductOfferServiceExtractorInterface
     {
         return new ProductOfferServiceExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Business\Indexer\ServiceIndexerInterface
-     */
     public function createServiceIndexer(): ServiceIndexerInterface
     {
         return new ServiceIndexer();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Dependency\Facade\ProductOfferServicePointToServicePointFacadeInterface
-     */
     public function getServicePointFacade(): ProductOfferServicePointToServicePointFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferServicePointDependencyProvider::FACADE_SERVICE_POINT);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Dependency\Facade\ProductOfferServicePointToProductOfferFacadeInterface
-     */
     public function getProductOfferFacade(): ProductOfferServicePointToProductOfferFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferServicePointDependencyProvider::FACADE_PRODUCT_OFFER);

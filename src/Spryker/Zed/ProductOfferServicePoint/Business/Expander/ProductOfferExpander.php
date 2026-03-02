@@ -54,14 +54,6 @@ class ProductOfferExpander implements ProductOfferExpanderInterface
      */
     protected ServiceIndexerInterface $serviceIndexer;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Persistence\ProductOfferServicePointRepositoryInterface $productOfferServicePointRepository
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ServiceReaderInterface $serviceReader
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ProductOfferServiceExtractorInterface $productOfferServiceExtractor
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ProductOfferExtractorInterface $productOfferExtractor
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ProductOfferReaderInterface $productOfferReader
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Indexer\ServiceIndexerInterface $serviceIndexer
-     */
     public function __construct(
         ProductOfferServicePointRepositoryInterface $productOfferServicePointRepository,
         ServiceReaderInterface $serviceReader,
@@ -78,11 +70,6 @@ class ProductOfferExpander implements ProductOfferExpanderInterface
         $this->serviceIndexer = $serviceIndexer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCollectionTransfer $productOfferCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function expandProductOfferCollectionWithServices(ProductOfferCollectionTransfer $productOfferCollectionTransfer): ProductOfferCollectionTransfer
     {
         /** @var \ArrayObject<array-key, \Generated\Shared\Transfer\ProductOfferTransfer> $productOfferTransfers */
@@ -115,11 +102,6 @@ class ProductOfferExpander implements ProductOfferExpanderInterface
         return $productOfferCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer
-     */
     public function expandProductOfferServiceCollectionRequestServicesWithServicePoints(
         ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
     ): ProductOfferServiceCollectionRequestTransfer {
@@ -137,11 +119,6 @@ class ProductOfferExpander implements ProductOfferExpanderInterface
         return $productOfferServiceCollectionRequestTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer
-     */
     public function expandProductOfferServiceCollectionRequestWithProductOffersIds(
         ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
     ): ProductOfferServiceCollectionRequestTransfer {

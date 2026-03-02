@@ -26,10 +26,6 @@ class ServiceReader implements ServiceReaderInterface
      */
     protected ProductOfferServiceMapperInterface $productOfferServiceMapper;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Dependency\Facade\ProductOfferServicePointToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Mapper\ProductOfferServiceMapperInterface $productOfferServiceMapper
-     */
     public function __construct(
         ProductOfferServicePointToServicePointFacadeInterface $servicePointFacade,
         ProductOfferServiceMapperInterface $productOfferServiceMapper
@@ -67,11 +63,6 @@ class ServiceReader implements ServiceReaderInterface
         return $this->servicePointFacade->getServiceCollection($serviceCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceConditionsTransfer $serviceConditionsTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceCollectionTransfer
-     */
     public function getServiceCollectionByServiceConditions(ServiceConditionsTransfer $serviceConditionsTransfer): ServiceCollectionTransfer
     {
         $serviceCriteriaTransfer = (new ServiceCriteriaTransfer())->setServiceConditions($serviceConditionsTransfer);
@@ -79,11 +70,6 @@ class ServiceReader implements ServiceReaderInterface
         return $this->servicePointFacade->getServiceCollection($serviceCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceCollectionTransfer
-     */
     public function getServiceCollectionByIterableProductOfferServicesCriteria(
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
     ): ServiceCollectionTransfer {

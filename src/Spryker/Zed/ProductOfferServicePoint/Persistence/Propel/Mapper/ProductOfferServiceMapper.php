@@ -45,12 +45,6 @@ class ProductOfferServiceMapper
         return $productOfferServiceCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceTransfer $productOfferServiceTransfer
-     * @param \Orm\Zed\ProductOfferServicePoint\Persistence\Base\SpyProductOfferService $productOfferServiceEntity
-     *
-     * @return \Orm\Zed\ProductOfferServicePoint\Persistence\Base\SpyProductOfferService
-     */
     public function mapProductOfferServiceTransferToProductOfferServiceEntity(
         ProductOfferServiceTransfer $productOfferServiceTransfer,
         SpyProductOfferService $productOfferServiceEntity
@@ -60,12 +54,6 @@ class ProductOfferServiceMapper
             ->setFkService($productOfferServiceTransfer->getIdServiceOrFail());
     }
 
-    /**
-     * @param \Orm\Zed\ProductOfferServicePoint\Persistence\Base\SpyProductOfferService $productOfferServiceEntity
-     * @param \Generated\Shared\Transfer\ProductOfferServiceTransfer $productOfferServiceTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceTransfer
-     */
     public function mapProductOfferServiceEntityToProductOfferServiceTransfer(
         SpyProductOfferService $productOfferServiceEntity,
         ProductOfferServiceTransfer $productOfferServiceTransfer

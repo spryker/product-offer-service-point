@@ -12,32 +12,15 @@ use Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer;
 
 interface ProductOfferServiceExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     public function expandProductOfferServiceCollectionWithServicePoints(
         ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
     ): ProductOfferServiceCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     public function expandProductOfferServiceCollectionWithProductOffersByIterableProductOfferServicesCriteria(
         ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer,
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
     ): ProductOfferServiceCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     public function expandProductOfferServiceCollectionWithServicesByIterableProductOfferServicesCriteria(
         ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer,
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer

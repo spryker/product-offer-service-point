@@ -53,9 +53,6 @@ class GetProductOfferServiceCollectionTest extends Unit
      */
     protected ProductOfferServicePointBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -63,9 +60,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         $this->tester->ensureProductOfferServiceTableAndRelationsAreEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnEmptyProductOfferServiceCollection(): void
     {
         // Arrange
@@ -89,9 +83,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         $this->assertNull($productOfferServiceCollectionTransfer->getPagination());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionByServiceIds(): void
     {
         // Arrange
@@ -124,9 +115,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionByProductOfferIds(): void
     {
         // Arrange
@@ -159,9 +147,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionByProductOfferServiceIds(): void
     {
         // Arrange
@@ -204,9 +189,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionWithServicePointRelations(): void
     {
         // Arrange
@@ -244,9 +226,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionGroupedByIdProductOffer(): void
     {
         // Arrange
@@ -292,9 +271,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         $this->assertCount(2, $productOfferServicesTransfer->getServices());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionPaginatedByOffsetAndLimit(): void
     {
         // Arrange
@@ -329,9 +305,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionPaginatedByPage(): void
     {
         // Arrange
@@ -363,9 +336,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionSortedByFieldAsc(): void
     {
         // Arrange
@@ -405,9 +375,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferServiceCollectionSortedByFieldDesc(): void
     {
         // Arrange
@@ -477,14 +444,6 @@ class GetProductOfferServiceCollectionTest extends Unit
         return $productOfferServiceTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
-     * @param \Generated\Shared\Transfer\ServiceTransfer $serviceTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     * @param int $count
-     *
-     * @return void
-     */
     protected function assertCollectionHasServiceAndProductOffer(
         ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer,
         ServiceTransfer $serviceTransfer,

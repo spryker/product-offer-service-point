@@ -46,12 +46,6 @@ class ServiceExistsProductOfferValidatorRule implements ProductOfferValidatorRul
      */
     protected ServiceExtractorInterface $serviceExtractor;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ProductOfferExtractorInterface $productOfferExtractor
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ServiceExtractorInterface $serviceExtractor
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ServiceReaderInterface $serviceReader
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(
         ProductOfferExtractorInterface $productOfferExtractor,
         ServiceExtractorInterface $serviceExtractor,

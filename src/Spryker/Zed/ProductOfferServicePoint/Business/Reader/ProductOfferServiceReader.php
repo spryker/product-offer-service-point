@@ -24,10 +24,6 @@ class ProductOfferServiceReader implements ProductOfferServiceReaderInterface
      */
     protected ProductOfferServiceExpanderInterface $productOfferServiceExpander;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Persistence\ProductOfferServicePointRepositoryInterface $productOfferServicePointRepository
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Expander\ProductOfferServiceExpanderInterface $productOfferServiceExpander
-     */
     public function __construct(
         ProductOfferServicePointRepositoryInterface $productOfferServicePointRepository,
         ProductOfferServiceExpanderInterface $productOfferServiceExpander
@@ -36,11 +32,6 @@ class ProductOfferServiceReader implements ProductOfferServiceReaderInterface
         $this->productOfferServiceExpander = $productOfferServiceExpander;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCriteriaTransfer $productOfferServiceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     public function getProductOfferServiceCollection(
         ProductOfferServiceCriteriaTransfer $productOfferServiceCriteriaTransfer
     ): ProductOfferServiceCollectionTransfer {

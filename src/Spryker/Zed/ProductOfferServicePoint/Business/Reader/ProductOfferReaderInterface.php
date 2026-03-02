@@ -19,11 +19,6 @@ interface ProductOfferReaderInterface
      */
     public function getProductOfferCollectionByProductOfferReferences(array $productOfferReferences): ProductOfferCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function getProductOfferCollectionByIterableProductOfferServicesCriteria(
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
     ): ProductOfferCollectionTransfer;

@@ -40,9 +40,6 @@ class ProductOfferServicePointBusinessTester extends Actor
 {
     use _generated\ProductOfferServicePointBusinessTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureProductOfferServiceTableAndRelationsAreEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getProductOfferServiceQuery());
@@ -74,12 +71,6 @@ class ProductOfferServicePointBusinessTester extends Actor
         return $productOfferServiceTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     * @param \Generated\Shared\Transfer\ServiceTransfer $serviceTransfer
-     *
-     * @return bool
-     */
     public function hasProductOfferService(ProductOfferTransfer $productOfferTransfer, ServiceTransfer $serviceTransfer): bool
     {
         return $this->getProductOfferServiceQuery()
@@ -88,11 +79,6 @@ class ProductOfferServicePointBusinessTester extends Actor
             ->exists();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return int
-     */
     public function getNumberOfPersistedProductOfferServices(ProductOfferTransfer $productOfferTransfer): int
     {
         return $this->getProductOfferServiceQuery()
@@ -100,11 +86,6 @@ class ProductOfferServicePointBusinessTester extends Actor
             ->count();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceTransfer $productOfferServiceTransfer
-     *
-     * @return int|null
-     */
     public function findIdProductOfferService(ProductOfferServiceTransfer $productOfferServiceTransfer): ?int
     {
         $productOfferServiceEntity = $this->getProductOfferServiceQuery()
@@ -119,41 +100,26 @@ class ProductOfferServicePointBusinessTester extends Actor
         return $productOfferServiceEntity->getIdProductOfferService();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOfferServicePoint\Persistence\SpyProductOfferServiceQuery
-     */
     protected function getProductOfferServiceQuery(): SpyProductOfferServiceQuery
     {
         return SpyProductOfferServiceQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     protected function getProductOfferQuery(): SpyProductOfferQuery
     {
         return SpyProductOfferQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServiceQuery
-     */
     protected function getServiceQuery(): SpyServiceQuery
     {
         return SpyServiceQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServicePointQuery
-     */
     protected function getServicePointQuery(): SpyServicePointQuery
     {
         return SpyServicePointQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServiceTypeQuery
-     */
     protected function getServiceTypeQuery(): SpyServiceTypeQuery
     {
         return SpyServiceTypeQuery::create();

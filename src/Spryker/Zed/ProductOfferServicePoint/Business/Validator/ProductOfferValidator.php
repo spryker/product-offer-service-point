@@ -26,11 +26,6 @@ class ProductOfferValidator implements ProductOfferValidatorInterface
         $this->productOfferValidatorRules = $productOfferValidatorRules;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer $productOfferServiceCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer
-     */
     public function validate(
         ProductOfferServiceCollectionResponseTransfer $productOfferServiceCollectionResponseTransfer
     ): ProductOfferServiceCollectionResponseTransfer {
@@ -48,12 +43,6 @@ class ProductOfferValidator implements ProductOfferValidatorInterface
         return $productOfferServiceCollectionResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer $productOfferServiceCollectionResponseTransfer
-     * @param \Generated\Shared\Transfer\ErrorCollectionTransfer $errorCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer
-     */
     protected function mergeErrors(
         ProductOfferServiceCollectionResponseTransfer $productOfferServiceCollectionResponseTransfer,
         ErrorCollectionTransfer $errorCollectionTransfer

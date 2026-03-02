@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer;
 
 interface ProductOfferServiceSaverInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer
-     */
     public function saveProductOfferServices(
         ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
     ): ProductOfferServiceCollectionResponseTransfer;

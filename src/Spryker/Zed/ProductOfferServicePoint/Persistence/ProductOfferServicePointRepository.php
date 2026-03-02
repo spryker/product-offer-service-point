@@ -28,11 +28,6 @@ class ProductOfferServicePointRepository extends AbstractRepository implements P
      */
     protected const SERVICE_IDS_GROUPED = 'SERVICE_IDS_GROUPED';
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCriteriaTransfer $productOfferServiceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     public function getProductOfferServiceCollection(
         ProductOfferServiceCriteriaTransfer $productOfferServiceCriteriaTransfer
     ): ProductOfferServiceCollectionTransfer {
@@ -106,12 +101,6 @@ class ProductOfferServicePointRepository extends AbstractRepository implements P
         return $productOfferServiceQuery;
     }
 
-    /**
-     * @param \Propel\Runtime\ActiveQuery\ModelCriteria $modelCriteria
-     * @param \Generated\Shared\Transfer\PaginationTransfer $paginationTransfer
-     *
-     * @return \Propel\Runtime\ActiveQuery\ModelCriteria
-     */
     protected function applyPagination(
         ModelCriteria $modelCriteria,
         PaginationTransfer $paginationTransfer

@@ -13,23 +13,11 @@ use Generated\Shared\Transfer\ServiceCriteriaTransfer;
 
 interface ProductOfferServiceMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     * @param \Generated\Shared\Transfer\ServiceCriteriaTransfer $serviceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceCriteriaTransfer
-     */
     public function mapIterableProductOfferServicesCriteriaTransferToServiceCriteriaTransfer(
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer,
         ServiceCriteriaTransfer $serviceCriteriaTransfer
     ): ServiceCriteriaTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCriteriaTransfer
-     */
     public function mapIterableProductOfferServicesCriteriaTransferToProductOfferCriteriaTransfer(
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer,
         ProductOfferCriteriaTransfer $productOfferCriteriaTransfer

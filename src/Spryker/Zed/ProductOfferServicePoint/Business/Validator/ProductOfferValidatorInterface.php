@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer;
 
 interface ProductOfferValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer $productOfferServiceCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionResponseTransfer
-     */
     public function validate(
         ProductOfferServiceCollectionResponseTransfer $productOfferServiceCollectionResponseTransfer
     ): ProductOfferServiceCollectionResponseTransfer;

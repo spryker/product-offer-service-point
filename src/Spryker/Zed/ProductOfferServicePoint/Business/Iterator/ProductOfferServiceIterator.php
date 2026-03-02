@@ -32,11 +32,6 @@ class ProductOfferServiceIterator implements ProductOfferServiceIteratorInterfac
      */
     protected ProductOfferServiceExpanderInterface $productOfferServiceExpander;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\ProductOfferServicePointConfig $productOfferServicePointConfig
-     * @param \Spryker\Zed\ProductOfferServicePoint\Persistence\ProductOfferServicePointRepositoryInterface $productOfferServicePointRepository
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Expander\ProductOfferServiceExpanderInterface $productOfferServiceExpander
-     */
     public function __construct(
         ProductOfferServicePointConfig $productOfferServicePointConfig,
         ProductOfferServicePointRepositoryInterface $productOfferServicePointRepository,
@@ -83,12 +78,6 @@ class ProductOfferServiceIterator implements ProductOfferServiceIteratorInterfac
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     protected function expandProductOfferServiceCollection(
         ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer,
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer

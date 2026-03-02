@@ -78,9 +78,6 @@ class SaveProductOfferServicesTest extends Unit
      */
     protected ProductOfferServicePointBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -88,9 +85,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->tester->ensureProductOfferServiceTableAndRelationsAreEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldSaveProductOfferServices(): void
     {
         // Arrange
@@ -110,9 +104,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertProductOfferHasServicesPersisted($productOfferTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldDeleteOldAndCreateNewProductOfferServices(): void
     {
         // Arrange
@@ -143,9 +134,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertProductOfferHasServicesPersisted($productOfferTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldDeleteAllProductOfferServices(): void
     {
         // Arrange
@@ -173,9 +161,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertProductOfferHasServicesPersisted($productOfferTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldWorkWithoutProductOfferServices(): void
     {
         // Arrange
@@ -193,9 +178,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertProductOfferHasServicesPersisted($productOfferTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenServiceIsDuplicatedInProductOffer(): void
     {
         // Arrange
@@ -218,9 +200,6 @@ class SaveProductOfferServicesTest extends Unit
             ->saveProductOfferServices($productOfferServiceCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenServiceIsDuplicatedInProductOffer(): void
     {
         // Arrange
@@ -250,9 +229,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertSame(0, $this->tester->getNumberOfPersistedProductOfferServices($productOfferTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenProductOfferIsDuplicated(): void
     {
         // Arrange
@@ -275,9 +251,6 @@ class SaveProductOfferServicesTest extends Unit
             ->saveProductOfferServices($productOfferServiceCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenProductOfferIsDuplicated(): void
     {
         // Arrange
@@ -307,9 +280,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertSame(1, $this->tester->getNumberOfPersistedProductOfferServices($productOfferTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWithNotSingleServicePoint(): void
     {
         // Arrange
@@ -333,9 +303,6 @@ class SaveProductOfferServicesTest extends Unit
             ->saveProductOfferServices($productOfferServiceCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWithNotSingleServicePoint(): void
     {
         // Arrange
@@ -366,9 +333,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertSame(0, $this->tester->getNumberOfPersistedProductOfferServices($productOfferTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenProductOfferReferenceIsInvalid(): void
     {
         // Arrange
@@ -392,9 +356,6 @@ class SaveProductOfferServicesTest extends Unit
             ->saveProductOfferServices($productOfferServiceCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenProductOfferReferenceIsInvalid(): void
     {
         // Arrange
@@ -425,9 +386,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertSame(0, $this->tester->getNumberOfPersistedProductOfferServices($productOfferTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenServiceUuidIsInvalid(): void
     {
         // Arrange
@@ -450,9 +408,6 @@ class SaveProductOfferServicesTest extends Unit
             ->saveProductOfferServices($productOfferServiceCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenServiceUuidIsInvalid(): void
     {
         // Arrange
@@ -482,9 +437,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertSame(0, $this->tester->getNumberOfPersistedProductOfferServices($productOfferTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testShouldExpandProductOfferWithIdProductOfferWhenIdProductOfferIsMissing(): void
     {
         // Arrange
@@ -509,9 +461,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertSame($expectedIdProductOffer, $productOfferTransfer->getIdProductOfferOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenProductOfferReferenceIsMissing(): void
     {
         // Arrange
@@ -535,9 +484,6 @@ class SaveProductOfferServicesTest extends Unit
             ->saveProductOfferServices($productOfferServiceCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWithNotSingleServicePointWhenServiceWithWrongServicePointUuidsPassed(): void
     {
         // Arrange
@@ -563,9 +509,6 @@ class SaveProductOfferServicesTest extends Unit
             ->saveProductOfferServices($productOfferServiceCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWithNotSingleServicePointWhenServiceWithWrongServicePointUuidsPassed(): void
     {
         // Arrange
@@ -598,9 +541,6 @@ class SaveProductOfferServicesTest extends Unit
         $this->assertSame(0, $this->tester->getNumberOfPersistedProductOfferServices($productOfferTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenServiceUuidIsMissing(): void
     {
         // Arrange
@@ -624,11 +564,6 @@ class SaveProductOfferServicesTest extends Unit
             ->saveProductOfferServices($productOfferServiceCollectionRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return void
-     */
     protected function assertProductOfferHasServicesPersisted(ProductOfferTransfer $productOfferTransfer): void
     {
         $this->assertSame($productOfferTransfer->getServices()->count(), $this->tester->getNumberOfPersistedProductOfferServices($productOfferTransfer));

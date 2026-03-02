@@ -32,9 +32,6 @@ class ExpandProductOfferCollectionWithServicesTest extends Unit
      */
     protected ProductOfferServicePointBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -42,9 +39,6 @@ class ExpandProductOfferCollectionWithServicesTest extends Unit
         $this->tester->ensureProductOfferServiceTableAndRelationsAreEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferWithOneService(): void
     {
         // Arrange
@@ -76,9 +70,6 @@ class ExpandProductOfferCollectionWithServicesTest extends Unit
         $this->assertSame($serviceTransfer->getIdServiceOrFail(), $persistedServiceTransfer->getIdServiceOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnProductOfferWithoutServices(): void
     {
         // Arrange
@@ -100,9 +91,6 @@ class ExpandProductOfferCollectionWithServicesTest extends Unit
         $this->assertCount(0, $productOfferTransfer->getServices());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhileIdProductOfferIsMissing(): void
     {
         // Arrange

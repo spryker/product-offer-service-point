@@ -35,10 +35,6 @@ class ServiceUniquenessProductOfferValidatorRule implements ProductOfferValidato
      */
     protected ServiceExtractorInterface $serviceExtractor;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ServiceExtractorInterface $serviceExtractor
-     */
     public function __construct(
         ErrorAdderInterface $errorAdder,
         ServiceExtractorInterface $serviceExtractor
@@ -72,11 +68,6 @@ class ServiceUniquenessProductOfferValidatorRule implements ProductOfferValidato
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return bool
-     */
     protected function hasUniqueServices(ProductOfferTransfer $productOfferTransfer): bool
     {
         /** @var \ArrayObject<array-key, \Generated\Shared\Transfer\ServiceTransfer> $serviceTransfers */

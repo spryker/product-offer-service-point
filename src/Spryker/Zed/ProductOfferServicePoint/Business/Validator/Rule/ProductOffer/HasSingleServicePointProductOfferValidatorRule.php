@@ -35,10 +35,6 @@ class HasSingleServicePointProductOfferValidatorRule implements ProductOfferVali
      */
     protected ProductOfferExtractorInterface $productOfferExtractor;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ProductOfferExtractorInterface $productOfferExtractor
-     */
     public function __construct(
         ErrorAdderInterface $errorAdder,
         ProductOfferExtractorInterface $productOfferExtractor
@@ -74,11 +70,6 @@ class HasSingleServicePointProductOfferValidatorRule implements ProductOfferVali
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return bool
-     */
     protected function hasMultipleServicePoints(ProductOfferTransfer $productOfferTransfer): bool
     {
         $servicePointUuids = $this->productOfferExtractor->extractServicePointUuidsFromProductOfferTransfer($productOfferTransfer);

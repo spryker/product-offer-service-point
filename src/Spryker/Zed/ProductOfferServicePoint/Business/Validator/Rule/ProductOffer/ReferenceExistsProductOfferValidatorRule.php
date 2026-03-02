@@ -35,10 +35,6 @@ class ReferenceExistsProductOfferValidatorRule implements ProductOfferValidatorR
      */
     protected ProductOfferReaderInterface $productOfferReader;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ProductOfferReaderInterface $productOfferReader
-     */
     public function __construct(
         ErrorAdderInterface $errorAdder,
         ProductOfferReaderInterface $productOfferReader
@@ -72,11 +68,6 @@ class ReferenceExistsProductOfferValidatorRule implements ProductOfferValidatorR
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return bool
-     */
     protected function hasProductOfferReference(ProductOfferTransfer $productOfferTransfer): bool
     {
         /** @var \ArrayObject<array-key, \Generated\Shared\Transfer\ProductOfferTransfer> $productOfferTransfers */

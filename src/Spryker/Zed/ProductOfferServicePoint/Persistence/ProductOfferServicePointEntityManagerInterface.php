@@ -19,10 +19,5 @@ interface ProductOfferServicePointEntityManagerInterface
      */
     public function deleteProductOfferServicesByIdProductOfferAndServiceIds(int $idProductOffer, array $serviceIds): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceTransfer $productOfferServiceTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceTransfer
-     */
     public function createProductOfferService(ProductOfferServiceTransfer $productOfferServiceTransfer): ProductOfferServiceTransfer;
 }

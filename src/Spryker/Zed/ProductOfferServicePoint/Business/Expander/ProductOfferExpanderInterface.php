@@ -12,27 +12,12 @@ use Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer;
 
 interface ProductOfferExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCollectionTransfer $productOfferCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function expandProductOfferCollectionWithServices(ProductOfferCollectionTransfer $productOfferCollectionTransfer): ProductOfferCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer
-     */
     public function expandProductOfferServiceCollectionRequestServicesWithServicePoints(
         ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
     ): ProductOfferServiceCollectionRequestTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer
-     */
     public function expandProductOfferServiceCollectionRequestWithProductOffersIds(
         ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
     ): ProductOfferServiceCollectionRequestTransfer;

@@ -39,11 +39,6 @@ class ProductOfferServiceHelper extends Module
         return $productOfferServiceTransfer;
     }
 
-    /**
-     * @param int $idProductOfferService
-     *
-     * @return void
-     */
     protected function deleteProductOfferService(int $idProductOfferService): void
     {
         $productOfferServiceEntity = $this->getProductOfferServiceQuery()->findOneByIdProductOfferService($idProductOfferService);
@@ -53,9 +48,6 @@ class ProductOfferServiceHelper extends Module
         }
     }
 
-    /**
-     * @return \Orm\Zed\ProductOfferServicePoint\Persistence\SpyProductOfferServiceQuery
-     */
     protected function getProductOfferServiceQuery(): SpyProductOfferServiceQuery
     {
         return SpyProductOfferServiceQuery::create();

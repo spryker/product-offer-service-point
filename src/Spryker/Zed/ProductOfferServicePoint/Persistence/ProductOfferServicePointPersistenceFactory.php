@@ -18,17 +18,11 @@ use Spryker\Zed\ProductOfferServicePoint\Persistence\Propel\Mapper\ProductOfferS
  */
 class ProductOfferServicePointPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ProductOfferServicePoint\Persistence\SpyProductOfferServiceQuery
-     */
     public function getProductOfferServiceQuery(): SpyProductOfferServiceQuery
     {
         return SpyProductOfferServiceQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferServicePoint\Persistence\Propel\Mapper\ProductOfferServiceMapper
-     */
     public function createProductOfferServiceMapper(): ProductOfferServiceMapper
     {
         return new ProductOfferServiceMapper();

@@ -26,10 +26,6 @@ class ProductOfferReader implements ProductOfferReaderInterface
      */
     protected ProductOfferServiceMapperInterface $productOfferServiceMapper;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Dependency\Facade\ProductOfferServicePointToProductOfferFacadeInterface $productOfferFacade
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Mapper\ProductOfferServiceMapperInterface $productOfferServiceMapper
-     */
     public function __construct(
         ProductOfferServicePointToProductOfferFacadeInterface $productOfferFacade,
         ProductOfferServiceMapperInterface $productOfferServiceMapper
@@ -53,11 +49,6 @@ class ProductOfferReader implements ProductOfferReaderInterface
         return $this->productOfferFacade->getProductOfferCollection($productOfferCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function getProductOfferCollectionByIterableProductOfferServicesCriteria(
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
     ): ProductOfferCollectionTransfer {

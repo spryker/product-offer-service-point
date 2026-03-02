@@ -40,12 +40,6 @@ class ProductOfferServiceExpander implements ProductOfferServiceExpanderInterfac
      */
     protected ServiceIndexerInterface $serviceIndexer;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ProductOfferServiceExtractorInterface $productOfferServiceExtractor
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ProductOfferReaderInterface $productOfferReader
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Reader\ServiceReaderInterface $serviceReader
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Indexer\ServiceIndexerInterface $serviceIndexer
-     */
     public function __construct(
         ProductOfferServiceExtractorInterface $productOfferServiceExtractor,
         ProductOfferReaderInterface $productOfferReader,
@@ -58,11 +52,6 @@ class ProductOfferServiceExpander implements ProductOfferServiceExpanderInterfac
         $this->serviceIndexer = $serviceIndexer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     public function expandProductOfferServiceCollectionWithServicePoints(
         ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
     ): ProductOfferServiceCollectionTransfer {
@@ -84,12 +73,6 @@ class ProductOfferServiceExpander implements ProductOfferServiceExpanderInterfac
         return $productOfferServiceCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     public function expandProductOfferServiceCollectionWithProductOffersByIterableProductOfferServicesCriteria(
         ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer,
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
@@ -119,12 +102,6 @@ class ProductOfferServiceExpander implements ProductOfferServiceExpanderInterfac
         return $productOfferServiceCollectionTransfer->setProductOfferServices(new ArrayObject($productOfferServicesTransfers));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer
-     * @param \Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionTransfer
-     */
     public function expandProductOfferServiceCollectionWithServicesByIterableProductOfferServicesCriteria(
         ProductOfferServiceCollectionTransfer $productOfferServiceCollectionTransfer,
         IterableProductOfferServicesCriteriaTransfer $iterableProductOfferServicesCriteriaTransfer

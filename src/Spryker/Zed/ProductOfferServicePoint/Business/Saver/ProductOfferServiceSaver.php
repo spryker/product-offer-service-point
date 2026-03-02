@@ -58,14 +58,6 @@ class ProductOfferServiceSaver implements ProductOfferServiceSaverInterface
      */
     protected ProductOfferExtractorInterface $productOfferExtractor;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferServicePoint\Persistence\ProductOfferServicePointEntityManagerInterface $productOfferServicePointEntityManager
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Validator\ProductOfferValidatorInterface $productOfferValidator
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Filter\ProductOfferFilterInterface $productOfferFilter
-     * @param \Spryker\Zed\ProductOfferServicePoint\Persistence\ProductOfferServicePointRepositoryInterface $productOfferServicePointRepository
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Expander\ProductOfferExpanderInterface $productOfferExpander
-     * @param \Spryker\Zed\ProductOfferServicePoint\Business\Extractor\ProductOfferExtractorInterface $productOfferExtractor
-     */
     public function __construct(
         ProductOfferServicePointEntityManagerInterface $productOfferServicePointEntityManager,
         ProductOfferValidatorInterface $productOfferValidator,
@@ -208,11 +200,6 @@ class ProductOfferServiceSaver implements ProductOfferServiceSaverInterface
         return $serviceIdsGroupedByIdProductOffer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
-     *
-     * @return void
-     */
     protected function assertRequiredFields(ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer): void
     {
         $productOfferServiceCollectionRequestTransfer->requireProductOffers();
@@ -227,11 +214,6 @@ class ProductOfferServiceSaver implements ProductOfferServiceSaverInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceCollectionRequestTransfer
-     */
     protected function expandProductOfferServiceCollectionRequestTransfer(
         ProductOfferServiceCollectionRequestTransfer $productOfferServiceCollectionRequestTransfer
     ): ProductOfferServiceCollectionRequestTransfer {

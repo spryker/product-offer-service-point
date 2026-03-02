@@ -34,11 +34,6 @@ class ProductOfferServicePointEntityManager extends AbstractEntityManager implem
         $productOfferServiceCollection->delete();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServiceTransfer $productOfferServiceTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServiceTransfer
-     */
     public function createProductOfferService(ProductOfferServiceTransfer $productOfferServiceTransfer): ProductOfferServiceTransfer
     {
         $productOfferServiceMapper = $this->getFactory()->createProductOfferServiceMapper();
