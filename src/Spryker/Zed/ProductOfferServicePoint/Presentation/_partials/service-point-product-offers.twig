@@ -1,0 +1,7 @@
+{% embed '@Gui/Partials/widget.twig' with { widget_title: 'Connected Offers' | trans } %}
+    {% block widget_content %}
+        <div data-qa="service-point-product-offers">
+            {{ servicePointProductOfferTable | raw }}
+        </div>
+    {% endblock %}
+{% endembed %}

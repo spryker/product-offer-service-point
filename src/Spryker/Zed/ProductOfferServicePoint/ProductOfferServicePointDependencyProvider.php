@@ -7,6 +7,7 @@
 
 namespace Spryker\Zed\ProductOfferServicePoint;
 
+use Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery;
 use Spryker\Zed\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Zed\Kernel\Container;
 use Spryker\Zed\ProductOfferServicePoint\Dependency\Facade\ProductOfferServicePointToProductOfferFacadeBridge;
@@ -27,12 +28,32 @@ class ProductOfferServicePointDependencyProvider extends AbstractBundleDependenc
      */
     public const FACADE_PRODUCT_OFFER = 'FACADE_PRODUCT_OFFER';
 
+    public const string PROPEL_QUERY_PRODUCT_OFFER = 'PROPEL_QUERY_PRODUCT_OFFER';
+
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
 
         $container = $this->addServicePointFacade($container);
         $container = $this->addProductOfferFacade($container);
+
+        return $container;
+    }
+
+    public function provideCommunicationLayerDependencies(Container $container): Container
+    {
+        $container = parent::provideCommunicationLayerDependencies($container);
+
+        $container = $this->addProductOfferPropelQuery($container);
+
+        return $container;
+    }
+
+    protected function addProductOfferPropelQuery(Container $container): Container
+    {
+        $container->set(static::PROPEL_QUERY_PRODUCT_OFFER, $container->factory(function () {
+            return SpyProductOfferQuery::create();
+        }));
 
         return $container;
     }

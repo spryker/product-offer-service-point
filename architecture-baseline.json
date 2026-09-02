@@ -5,5 +5,12 @@
         "rule": "BridgeFacadeMethodsRule",
         "ruleset": "Spryker",
         "priority": "2"
+    },
+    {
+        "fileName": "src/Spryker/Zed/ProductOfferServicePoint/Communication/Plugin/ServicePoint/ProductOfferServicePointViewSectionPlugin.php",
+        "description": "Plugin: The plugin class implements Spryker\\Zed\\ServicePoint\\Dependency\\Plugin interface without participation of Extension module which violates rule \"A plugin class must implement a ModuleExtension's interface instead of implementing an extension interface of Module\"",
+        "rule": "NewPluginExtensionModuleRule",
+        "ruleset": "Spryker",
+        "priority": "3"
     }
 ]
