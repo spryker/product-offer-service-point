@@ -11,12 +11,16 @@ use Codeception\Test\Unit;
 use Generated\Shared\Transfer\IterableProductOfferServicesConditionsTransfer;
 use Generated\Shared\Transfer\IterableProductOfferServicesCriteriaTransfer;
 use Generated\Shared\Transfer\ProductConcreteTransfer;
+use Generated\Shared\Transfer\ProductOfferCriteriaTransfer;
 use Generated\Shared\Transfer\ProductOfferServicesTransfer;
 use Generated\Shared\Transfer\ProductOfferServiceTransfer;
 use Generated\Shared\Transfer\ProductOfferTransfer;
 use Generated\Shared\Transfer\ServicePointTransfer;
 use Generated\Shared\Transfer\ServiceTransfer;
 use Spryker\Shared\Kernel\Transfer\Exception\NullValueException;
+use Spryker\Zed\ProductOfferServicePoint\Dependency\Facade\ProductOfferServicePointToProductOfferFacadeInterface;
+use Spryker\Zed\ProductOfferServicePoint\Dependency\Facade\ProductOfferServicePointToServicePointFacadeInterface;
+use Spryker\Zed\ProductOfferServicePoint\ProductOfferServicePointDependencyProvider;
 use SprykerTest\Zed\ProductOfferServicePoint\ProductOfferServicePointBusinessTester;
 
 /**
@@ -91,6 +95,97 @@ class IterateProductOfferServicesTest extends Unit
 
         // Assert
         $this->assertCount(0, $productOfferServicesTransfers);
+    }
+
+    public function testShouldNotReadProductOffersAndServicesWhenChunkHasNoProductOfferServiceRelations(): void
+    {
+        // Arrange
+        $productOfferTransfer = $this->tester->haveProductOffer();
+        $this->tester->haveService();
+
+        $productOfferFacadeMock = $this->createMock(ProductOfferServicePointToProductOfferFacadeInterface::class);
+        $productOfferFacadeMock->expects($this->never())->method('get');
+        $this->tester->setDependency(ProductOfferServicePointDependencyProvider::FACADE_PRODUCT_OFFER, $productOfferFacadeMock);
+
+        $servicePointFacadeMock = $this->createMock(ProductOfferServicePointToServicePointFacadeInterface::class);
+        $servicePointFacadeMock->expects($this->never())->method('getServiceCollection');
+        $this->tester->setDependency(ProductOfferServicePointDependencyProvider::FACADE_SERVICE_POINT, $servicePointFacadeMock);
+
+        $iterableProductOfferServicesConditionsTransfer = (new IterableProductOfferServicesConditionsTransfer())
+            ->addIdProductOffer($productOfferTransfer->getIdProductOfferOrFail());
+        $iterableProductOfferServicesCriteriaTransfer = (new IterableProductOfferServicesCriteriaTransfer())
+            ->setIterableProductOfferServicesConditions($iterableProductOfferServicesConditionsTransfer);
+
+        // Act
+        $batches = iterator_to_array(
+            $this->tester->getFacade()->iterateProductOfferServices($iterableProductOfferServicesCriteriaTransfer),
+            false,
+        );
+
+        // Assert
+        $this->assertSame([], $batches);
+    }
+
+    public function testShouldReturnProductOfferServicesWhenProcessBatchSizeIsNotPositive(): void
+    {
+        // Arrange
+        $this->tester->mockConfigMethod('getProductOfferServicesProcessBatchSize', 0);
+
+        $serviceTransfer = $this->tester->haveService();
+        $productOfferTransfer = $this->tester->haveProductOffer();
+        $this->tester->haveProductOfferService([
+            ProductOfferServiceTransfer::ID_PRODUCT_OFFER => $productOfferTransfer->getIdProductOfferOrFail(),
+            ProductOfferServiceTransfer::ID_SERVICE => $serviceTransfer->getIdServiceOrFail(),
+        ]);
+
+        $iterableProductOfferServicesConditionsTransfer = (new IterableProductOfferServicesConditionsTransfer())
+            ->addIdProductOffer($productOfferTransfer->getIdProductOfferOrFail());
+        $iterableProductOfferServicesCriteriaTransfer = (new IterableProductOfferServicesCriteriaTransfer())
+            ->setIterableProductOfferServicesConditions($iterableProductOfferServicesConditionsTransfer);
+
+        // Act
+        $productOfferServicesTransfers = $this->getProductOfferServicesTransfers($iterableProductOfferServicesCriteriaTransfer);
+
+        // Assert
+        $this->assertCount(1, $productOfferServicesTransfers);
+    }
+
+    public function testShouldReadProductOffersOnlyByIdsOfChunkProductOffersWithServiceRelations(): void
+    {
+        // Arrange
+        $serviceTransfer = $this->tester->haveService();
+        $productOfferTransfer = $this->tester->haveProductOffer();
+        $productOfferWithoutRelationTransfer = $this->tester->haveProductOffer();
+        $this->tester->haveProductOfferService([
+            ProductOfferServiceTransfer::ID_PRODUCT_OFFER => $productOfferTransfer->getIdProductOfferOrFail(),
+            ProductOfferServiceTransfer::ID_SERVICE => $serviceTransfer->getIdServiceOrFail(),
+        ]);
+
+        $productOfferFacade = $this->tester->getLocator()->productOffer()->facade();
+        $requestedProductOfferIds = [];
+        $productOfferFacadeMock = $this->createMock(ProductOfferServicePointToProductOfferFacadeInterface::class);
+        $productOfferFacadeMock->method('get')->willReturnCallback(
+            function (ProductOfferCriteriaTransfer $productOfferCriteriaTransfer) use ($productOfferFacade, &$requestedProductOfferIds) {
+                $requestedProductOfferIds[] = $productOfferCriteriaTransfer->getProductOfferConditionsOrFail()->getProductOfferIds();
+
+                return $productOfferFacade->get($productOfferCriteriaTransfer);
+            },
+        );
+        $this->tester->setDependency(ProductOfferServicePointDependencyProvider::FACADE_PRODUCT_OFFER, $productOfferFacadeMock);
+
+        $iterableProductOfferServicesConditionsTransfer = (new IterableProductOfferServicesConditionsTransfer())->setProductOfferIds([
+            $productOfferTransfer->getIdProductOfferOrFail(),
+            $productOfferWithoutRelationTransfer->getIdProductOfferOrFail(),
+        ]);
+        $iterableProductOfferServicesCriteriaTransfer = (new IterableProductOfferServicesCriteriaTransfer())
+            ->setIterableProductOfferServicesConditions($iterableProductOfferServicesConditionsTransfer);
+
+        // Act
+        $productOfferServicesTransfers = $this->getProductOfferServicesTransfers($iterableProductOfferServicesCriteriaTransfer);
+
+        // Assert
+        $this->assertSame([[$productOfferTransfer->getIdProductOfferOrFail()]], $requestedProductOfferIds);
+        $this->assertCount(1, $productOfferServicesTransfers);
     }
 
     public function testShouldReturnProductCollectionByChunks(): void

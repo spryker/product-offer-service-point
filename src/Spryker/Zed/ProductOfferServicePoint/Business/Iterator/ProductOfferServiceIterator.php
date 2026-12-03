@@ -52,7 +52,7 @@ class ProductOfferServiceIterator implements ProductOfferServiceIteratorInterfac
     ): iterable {
         $productOfferIdsChunks = array_chunk(
             $iterableProductOfferServicesCriteriaTransfer->getIterableProductOfferServicesConditionsOrFail()->getProductOfferIds(),
-            $this->productOfferServicePointConfig->getProductOfferServicesProcessBatchSize(),
+            max(1, $this->productOfferServicePointConfig->getProductOfferServicesProcessBatchSize()),
         );
 
         $productOfferConditions = (new ProductOfferServiceConditionsTransfer())
@@ -65,6 +65,10 @@ class ProductOfferServiceIterator implements ProductOfferServiceIteratorInterfac
 
             $productOfferServiceCollectionTransfer = $this->productOfferServicePointRepository
                 ->getProductOfferServiceCollection($productOfferServiceCriteriaTransfer);
+            if ($productOfferServiceCollectionTransfer->getProductOfferServices()->count() === 0) {
+                // Empty ID lists in the expander would mean "no filter" and load all product offers and services.
+                continue;
+            }
 
             $productOfferServiceCollectionTransfer = $this->expandProductOfferServiceCollection(
                 $productOfferServiceCollectionTransfer,
